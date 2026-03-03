@@ -1,0 +1,57 @@
+# 🚀 How to Run with Vite on Localhost
+
+## Quick Setup (3 Steps)
+
+### Step 1: Install Node.js
+Download from https://nodejs.org/ (choose LTS version)
+
+### Step 2: Install Dependencies
+Open PowerShell in your project folder:
+```bash
+npm install
+```
+
+### Step 3: Start the Server
+```bash
+npm run dev
+```
+
+Your browser will automatically open to **http://localhost:3000** ✨
+
+---
+
+## 📝 What You Need to Know
+
+### Files Created for Vite:
+- `package.json` - Project configuration and npm scripts
+- `vite.config.js` - Vite server settings
+- `main.js` - Entry point for Vite
+- `.gitignore` - Files to exclude from git
+
+### Key Scripts:
+```bash
+npm run dev      # Start dev server (http://localhost:3000)
+npm run build    # Create production build
+npm run preview  # Preview production build
+```
+
+### Hot Reload Magic:
+- Edit any HTML, CSS, or JS file
+- Changes appear **instantly** in browser
+- No need to refresh!
+
+---
+
+## 🎯 Total Commands
+
+```powershell
+# First time setup
+npm install
+
+# Daily development
+npm run dev
+
+# When finished, stop with Ctrl+C
+```
+
+Done! Your app runs on localhost with instant updates. Check `VITE_SETUP.md` for more details.
