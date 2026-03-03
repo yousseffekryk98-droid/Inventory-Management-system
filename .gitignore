@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+.cache/
+*.log
+inventory_report.txt
+inventory_report.csv
+config.bat

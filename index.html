@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📦 Inventory Management System</h1>
+            <p>Efficiently manage your inventory</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-button active" onclick="switchTab('add', this)">➕ Add Item</button>
+            <button class="tab-button" onclick="switchTab('display', this)">📋 View Items</button>
+            <button class="tab-button" onclick="switchTab('search', this)">🔍 Search</button>
+            <button class="tab-button" onclick="switchTab('update', this)">✏️ Update</button>
+            <button class="tab-button" onclick="switchTab('value', this)">💰 Total Value</button>
+            <button class="tab-button" onclick="switchTab('file', this)">💾 Save File</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            
+            <!-- Add Item Tab -->
+            <section id="add" class="tab-content active">
+                <h2>Add New Item</h2>
+                <form class="form-group">
+                    <div class="form-field">
+                        <label for="add-id">Item ID:</label>
+                        <input type="number" id="add-id" placeholder="Enter unique ID" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="add-name">Item Name:</label>
+                        <input type="text" id="add-name" placeholder="Enter item name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="add-quantity">Quantity:</label>
+                        <input type="number" id="add-quantity" placeholder="Enter quantity" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="add-price">Price ($):</label>
+                        <input type="number" id="add-price" placeholder="Enter price" step="0.01" required>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="addItem()">Add Item</button>
+                    <button type="reset" class="btn btn-secondary">Clear</button>
+                </form>
+            </section>
+
+            <!-- Display Items Tab -->
+            <section id="display" class="tab-content">
+                <h2>All Inventory Items</h2>
+                <div class="table-wrapper">
+                    <table class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-tbody">
+                            <tr>
+                                <td colspan="5" class="empty-message">No items in inventory</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button class="btn btn-secondary" onclick="refreshDisplay()">Refresh</button>
+            </section>
+
+            <!-- Search Item Tab -->
+            <section id="search" class="tab-content">
+                <h2>Search Item</h2>
+                <div class="search-options">
+                    <div class="form-field">
+                        <label>
+                            <input type="radio" name="search-type" value="id" checked> Search by ID
+                        </label>
+                        <input type="number" id="search-id" placeholder="Enter item ID">
+                    </div>
+                    <div class="form-field">
+                        <label>
+                            <input type="radio" name="search-type" value="name"> Search by Name
+                        </label>
+                        <input type="text" id="search-name" placeholder="Enter item name">
+                    </div>
+                    <button class="btn btn-primary" onclick="searchItem()">🔍 Search</button>
+                </div>
+                <div id="search-result" class="search-result"></div>
+            </section>
+
+            <!-- Update Item Tab -->
+            <section id="update" class="tab-content">
+                <h2>Update Item</h2>
+                <div class="form-group">
+                    <div class="form-field">
+                        <label for="update-id">Item ID to Update:</label>
+                        <input type="number" id="update-id" placeholder="Enter item ID">
+                    </div>
+                    <button class="btn btn-secondary" onclick="findItemToUpdate()">Find Item</button>
+                </div>
+                <div id="update-form" class="hidden">
+                    <div class="form-group">
+                        <div class="form-field">
+                            <label for="update-choice">What to update:</label>
+                            <select id="update-choice">
+                                <option value="quantity">Quantity</option>
+                                <option value="price">Price</option>
+                                <option value="both">Both Quantity & Price</option>
+                            </select>
+                        </div>
+                        <div class="form-field" id="quantity-field">
+                            <label for="new-quantity">New Quantity:</label>
+                            <input type="number" id="new-quantity" placeholder="Enter new quantity">
+                        </div>
+                        <div class="form-field" id="price-field" style="display:none;">
+                            <label for="new-price">New Price ($):</label>
+                            <input type="number" id="new-price" placeholder="Enter new price" step="0.01">
+                        </div>
+                        <button class="btn btn-primary" onclick="updateItem()">Update Item</button>
+                        <button class="btn btn-secondary" onclick="hideUpdateForm()">Cancel</button>
+                    </div>
+                </div>
+                <div id="update-message"></div>
+            </section>
+
+            <!-- Total Value Tab -->
+            <section id="value" class="tab-content">
+                <h2>Inventory Value Analysis</h2>
+                <div class="value-summary">
+                    <div class="stat-card">
+                        <h3>Total Items</h3>
+                        <p class="stat-value" id="total-items">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Inventory Value</h3>
+                        <p class="stat-value" id="total-value">$0.00</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="calculateTotalValue()">Calculate Value</button>
+            </section>
+
+            <!-- File Operations Tab -->
+            <section id="file" class="tab-content">
+                <h2>File Operations</h2>
+                <div class="file-operations">
+                    <p>Save your inventory data to a file for backup or reporting.</p>
+                    <button class="btn btn-primary" onclick="saveToFile()">💾 Save to File</button>
+                </div>
+                <div id="file-message"></div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Inventory Management System | Built with Clean Code Architecture</p>
+        </footer>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
